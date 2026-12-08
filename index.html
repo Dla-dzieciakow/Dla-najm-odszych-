@@ -741,7 +741,7 @@ const gDone=k=>{const p=PP();p['g_'+k]=(p['g_'+k]||0)+1;sv()};
 let GU=null;const UK=u=>UVD[u].w.map(x=>x[0]);
 const GEN={memEng:1,wordF:1,balloon:1,toys:1,pack:1,family:1,simon:1};
 function runG(k,u){GU=u||null;setVocab2(GEN[k]&&u&&u!=='rev'?u:'all');const f=GMAP[k];if(f)f();else games()}
-const gBack=()=>GU?planPage(GU):gamesHub();
+const gBack=()=>games();
 const mount=(t,b)=>{GS('<div class="ah"><span class="kind">'+t+'</span></div>'+b+'<div class="acts"><button class="btn alt" id="gbk">◀ Wróć do menu gier</button></div>');$('gbk').onclick=()=>gBack();return GX()};
 const GKEYS=['apple','banana','orange','strawberry','grapes','pear'];
 const COLORS=['red','blue','yellow','green','pink','purple'];
@@ -913,25 +913,6 @@ const GCAT=[
  ['🚜 Maszyny',[['farm','🚜 Fabryka Maszyn','Składaj i myj traktory, koparki, wozy...']]],
  ['🧸 Dla młodszych 4–6',[['kids','🧸 Nauka i zabawa 4–6','Liczby, kolory, zwierzątka, cienie']]]
 ];
-function gamesHub(){
- if(!DB.list.some(x=>x.id===DB.cur))return profs();
- GU=null;setVocab2('all');
- show('games');
- $('games').innerHTML='<span class="kind">WSZYSTKIE GRY WG RODZAJU</span><div class="q">Co dziś gramy?</div><p class="hint">Wszystkie gry ćwiczą słownictwo z klasy 1 i zapisują gwiazdki w Twoim profilu.</p><div id="gg"></div>';
- const box=$('gg');
- GCAT.forEach(([t,items])=>{
-  box.insertAdjacentHTML('beforeend','<div class="sub">'+t+'</div><div class="gm two"></div>');
-  const g=box.lastChild;
-  items.forEach(([k,name,desc])=>{
-   const done=PP()['g_'+k]||0;
-   g.append(mkb('gc','<b>'+name+'</b><span>'+desc+(done?' • 🎯 '+done:'')+'</span>',GMAP[k]));
-  });
- });
- $('games').insertAdjacentHTML('beforeend','<div class="acts"><button class="btn alt" id="gpl">◀ Przygotuj się do testu</button><button class="btn alt" id="gprom">🏆 Moje postępy</button><button class="btn alt" id="ghome">⌂ Menu główne</button></div>');
- $('gpl').onclick=()=>games();$('gprom').onclick=()=>prog();
- $('ghome').onclick=()=>home();
-}
-
 const PLAN={
  1:{t:'Unit 1 – School Things',top:'przybory szkolne • What is it? • in / on',g:[['pack','in / on','Włóż rzecz do plecaka, pudełka lub połóż na stole'],['balloon','słuchanie','Przebij balon z przyborem'],['memEng','słówka','Obrazek i słowo w parze'],['wordF','pisownia','Ułóż wyraz z liter']]},
  2:{t:'Unit 2 – Fruits and Colours',top:'owoce • kolory • zdania z prośbą',g:[['shop','mówienie','Can I have an apple, please?'],['dino','owoce i ilość','Nakarm dinozaura'],['chef','składniki','Potworna pizzeria'],['balloon','kolory i słuchanie','Przebij balon w kolorze'],['rocket','kolory i liczenie','Kosmiczna rakieta'],['treasure','kolory','Poszukiwanie skarbów'],['memEng','słówka','Memory'],['wordF','pisownia','Fabryka słów']]},
@@ -941,29 +922,28 @@ const PLAN={
  6:{t:'Unit 6 – My Body',top:'części ciała • Touch your nose.',g:[['simon','polecenia','Simon says: dotknij części ciała'],['robot','części ciała','Budowa robota'],['balloon','słuchanie','Balon z częścią ciała'],['memEng','słówka','Memory'],['wordF','pisownia','Fabryka słów']]},
  rev:{t:'Powtórka wszystkich działów',top:'Unit 1–6 razem',g:[['memEng','słówka','Memory z całej klasy 1'],['wordF','pisownia','Fabryka słów'],['balloon','słuchanie','Balony'],['treasure','mieszane','Skarby'],['wordF','pisownia','Fabryka słów']].slice(0,4)}
 };
-const planDone=u=>{const p=PP();return PLAN[u].g.filter(x=>p['gu_'+x[0]+'_'+u]>0).length};
 function games(){
  if(!DB.list.some(x=>x.id===DB.cur))return profs();
  GU=null;setVocab2('all');show('games');
- const G=$('games');
- G.innerHTML='<span class="kind">PRZYGOTUJ SIĘ DO TESTU</span><div class="q">Wybierz sprawdzian</div><p class="hint">Przy każdym teście są gry, które go ćwiczą. Zagraj we wszystkie, a potem zrób test.</p><div class="gm" id="gpl2"></div>';
- const b=$('gpl2');
- ['1','2','3','4','5','6','rev'].forEach(u=>{const k=u==='rev'?'rev':+u,n=PLAN[k].g.length,d=planDone(k),t=PP()['t_'+u];
-  b.append(mkb('gc','<b>'+(u==='rev'?'🔁 ':'📝 ')+PLAN[k].t+'</b><span>'+PLAN[k].top+' • gry '+d+'/'+n+(t?' • test ✓':'')+'</span>',()=>planPage(k)))});
- G.insertAdjacentHTML('beforeend','<div class="acts"><button class="btn alt" id="gall">🎮 Wszystkie gry wg rodzaju</button><button class="btn alt" id="gprom">🏆 Moje postępy</button><button class="btn alt" id="ghome">⌂ Menu główne</button></div>');
- $('gall').onclick=()=>gamesHub();$('gprom').onclick=()=>prog();$('ghome').onclick=()=>home();
-}
-function planPage(u){
- const C=PLAN[u];GU=u;show('games');
  const G=$('games'),p=PP();
- G.innerHTML='<span class="kind">'+(u==='rev'?'POWTÓRKA':'TEST UNIT '+u)+'</span><div class="q">'+C.t+'</div><p class="hint">Zakres: '+C.top+'. Zagraj w gry, potem zrób test.</p><div class="gm" id="gpl3"></div>';
- const b=$('gpl3');
- C.g.forEach(([k,sk,desc])=>{const st=p['gu_'+k+'_'+u]||0;
-  b.append(mkb('gc','<b>'+(GN[k]||k)+' <small>• '+sk+'</small></b><span>'+desc+' • '+(st?'⭐'.repeat(st)+'☆'.repeat(3-st):'jeszcze nie grane')+'</span>',()=>runG(k,u)))});
- b.append(mkb('gc','<b>📝 '+(u==='rev'?'Test powtórkowy':'Zrób test Unit '+u)+'</b><span>45 zadań'+(p['t_'+String(u)]?' • zaliczony ✓':'')+'</span>',()=>openTest(String(u))));
- G.insertAdjacentHTML('beforeend','<div class="acts"><button class="btn alt" id="gpb">◀ Wszystkie sprawdziany</button></div>');
- $('gpb').onclick=()=>games();
+ G.innerHTML='<span class="kind" style="display:inline-block;margin-bottom:6px">BAW SIĘ I UCZ</span><div class="q">Wszystkie gry</div><p class="hint">Gry pogrupowane według sprawdzianów. Gwiazdki liczą się osobno w każdym Unicie.</p><div id="gg"></div>';
+ const box=$('gg');
+ ['1','2','3','4','5','6','rev'].forEach(u=>{const k=u==='rev'?'rev':+u,C=PLAN[k];
+  box.insertAdjacentHTML('beforeend','<div class="sub">'+(u==='rev'?'🔁 ':'📝 ')+C.t+' <small>• '+C.top+'</small></div><div class="gm two"></div>');
+  const g=box.lastChild;
+  C.g.forEach(([gk,sk,desc])=>{const st=p['gu_'+gk+'_'+u]||0;
+   g.append(mkb('gc','<b>'+(GN[gk]||gk)+'</b><span>'+sk+' • '+(st?'\u2b50'.repeat(st)+'\u2606'.repeat(3-st):'jeszcze nie grane')+'</span>',()=>runG(gk,k)))});
+  g.append(mkb('gc','<b>📝 '+(u==='rev'?'Test powtórkowy':'Test Unit '+u)+'</b><span>45 zadań'+(p['t_'+u]?' • zaliczony ✓':'')+'</span>',()=>openTest(u)));
+ });
+ box.insertAdjacentHTML('beforeend','<div class="sub">🚜 Maszyny i młodsze dzieci</div><div class="gm two"></div>');
+ const e=box.lastChild;
+ e.append(mkb('gc','<b>🚜 Fabryka Maszyn</b><span>Składaj i myj maszyny</span>',()=>runG('farm')));
+ e.append(mkb('gc','<b>🧸 Nauka i zabawa 4–6</b><span>Liczby, kolory, zwierzątka</span>',()=>runG('kids')));
+ e.append(mkb('gc','<b>🎲 Gry Unit 1–2</b><span>Memory, Łowca słówek, Literki</span>',()=>runG('old2')));
+ G.insertAdjacentHTML('beforeend','<div class="acts"><button class="btn alt" id="gprom">🏆 Moje postępy</button><button class="btn alt" id="ghome">⌂ Menu główne</button></div>');
+ $('gprom').onclick=()=>prog();$('ghome').onclick=()=>home();
 }
+const planPage=()=>games();
 /* ---------- OGÓLNY SILNIK 8 RUND ---------- */
 function gQuiz(c){
  const TOT=8;let r=0,mis=0,busy=1,cur=null;
@@ -1683,7 +1663,7 @@ function home(){
   $('g2').append(mkb('gc','<b>🎓 Egzamin końcowy klasy 1</b><span>Wszystko naraz • dyplom</span>',()=>openTest('exam')));
  }else if(tab===1){
   tl.innerHTML='<p class="hint">Minigry i przygody z angielskim (Fabryka Maszyn jest w Centrum gier). Wszystkie zapisują gwiazdki w Twoim profilu.</p><div class="gm" id="g3"></div>';
-  $('g3').append(mkb('gc','<b>🎮 Przygotuj się do testu</b><span>Gry przypisane do Unit 1–6 • Sklep, Robot, Dino i więcej</span>',()=>games()));
+  $('g3').append(mkb('gc','<b>🎮 Wszystkie gry</b><span>Pogrupowane według Unit 1–6 • Sklep, Robot, Dino i więcej</span>',()=>games()));
   $('g3').append(mkb('gc','<b>🎲 Gry Unit 1–2</b><span>Memory, Łowca słówek, Literki</span>',()=>openUnit(2,1)));
   $('g3').append(mkb('gc','<b>🧸 Nauka i zabawa 4–6</b><span>Liczby, kolory, zwierzątka</span>',()=>kidsMenu()));
  }else{
