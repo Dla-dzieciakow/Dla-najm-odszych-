@@ -65,7 +65,7 @@ main{max-width:680px;margin:auto}
 .nm{display:inline-block;min-width:70%;border-bottom:3px dashed #7a4b00;font-size:1.8rem;font-weight:900;margin:12px 0;outline:0}
 .lvs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}.lvs span{border:2.5px solid var(--ink);background:#fff;border-radius:99px;padding:6px 12px;font-weight:900}
 .stars{display:flex;justify-content:center;gap:6px}.stars .ic{width:52px;height:52px;animation:pop .7s ease-out both}.stars .ic:nth-child(2){animation-delay:.12s}.stars .ic:nth-child(3){animation-delay:.24s}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}.cf{position:absolute;top:-24px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}@keyframes fall{to{transform:translateY(112vh) rotate(900deg)}}
+#games .gc b{display:block}.gth{width:56px;height:56px;flex:none}.gth svg{width:100%;height:100%;display:block}#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;contain:strict}.cf{position:absolute;top:-24px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}@keyframes fall{to{transform:translate3d(0,108vh,0) rotate(540deg)}}
 @media print{.top,.foot,.acts,#quiz,#res,#gm,#start,#fx{display:none!important}body{background:#fff}.card{box-shadow:none;border:0}}
 @media(max-width:420px){body{padding:8px}.match{gap:40px}.p .ic{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -399,8 +399,9 @@ function fan(t){
 }
 function boom(k){
  const f=$('fx'),c=['#ff6b4a','#ffd54a','#14a38b','#7c4dff','#4a7bff','#ff9ab0'];
- for(let i=0;i<k;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${c[i%6]};animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.6}s;width:${6+Math.random()*8}px`;f.append(e)}
- setTimeout(()=>f.innerHTML='',8000);
+ k=Math.min(Math.ceil(k/3),28);
+ for(let i=0;i<k&&f.children.length<60;i++){const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${Math.random()*100}%;background:${c[i%6]};animation-duration:${1.6+Math.random()*1.2}s;animation-delay:${Math.random()*.5}s;width:${6+Math.random()*6}px`;
+  e.addEventListener('animationend',()=>e.remove());setTimeout(()=>e.remove(),4200);f.append(e)}
 }
 $('begin').onclick=()=>{$('start').classList.add('hidden');$('quiz').classList.remove('hidden');render()};
 $('next').onclick=()=>{if(n<(L+1)*LV-1){n++;render();window.scrollTo({top:0})}else levelEnd()};
@@ -922,6 +923,18 @@ const PLAN={
  6:{t:'Unit 6 – My Body',top:'części ciała • Touch your nose.',g:[['simon','polecenia','Simon says: dotknij części ciała'],['robot','części ciała','Budowa robota'],['balloon','słuchanie','Balon z częścią ciała'],['memEng','słówka','Memory'],['wordF','pisownia','Fabryka słów']]},
  rev:{t:'Powtórka wszystkich działów',top:'Unit 1–6 razem',g:[['memEng','słówka','Memory z całej klasy 1'],['wordF','pisownia','Fabryka słów'],['balloon','słuchanie','Balony'],['treasure','mieszane','Skarby'],['wordF','pisownia','Fabryka słów']].slice(0,4)}
 };
+const gth=(k,h)=>'<div style="display:flex;gap:10px;align-items:center"><div class="gth">'+TH(k)+'</div><div style="min-width:0">'+h+'</div></div>';
+const TH=k=>{const S=b=>'<svg viewBox="0 0 64 64">'+b+'</svg>',K='stroke="#1f2a5a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
+ const m={
+  balloon:S('<path d="M32 6c13 0 20 12 18 24-2 10-10 17-18 17s-16-7-18-17C12 18 19 6 32 6z" fill="#ff6b4a" '+K+'/><path d="M28 47l4 5 4-5z" fill="#ff6b4a" '+K+'/><path d="M32 52q-6 4 0 8" fill="none" '+K+'/><path d="M20 20q2-8 9-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>'),
+  memEng:S('<rect x="5" y="12" width="26" height="38" rx="5" fill="#ffd54a" '+K+' transform="rotate(-8 18 31)"/><rect x="33" y="14" width="26" height="38" rx="5" fill="#7df3d8" '+K+' transform="rotate(8 46 33)"/><text x="18" y="40" font-size="24" font-weight="900" text-anchor="middle" fill="#1f2a5a">?</text><text x="46" y="42" font-size="24" font-weight="900" text-anchor="middle" fill="#1f2a5a">A</text>'),
+  wordF:S('<rect x="3" y="18" width="18" height="26" rx="4" fill="#ffd54a" '+K+'/><rect x="23" y="18" width="18" height="26" rx="4" fill="#7df3d8" '+K+'/><rect x="43" y="18" width="18" height="26" rx="4" fill="#ff9ab0" '+K+'/><text x="12" y="38" font-size="18" font-weight="900" text-anchor="middle" fill="#1f2a5a">C</text><text x="32" y="38" font-size="18" font-weight="900" text-anchor="middle" fill="#1f2a5a">A</text><text x="52" y="38" font-size="18" font-weight="900" text-anchor="middle" fill="#1f2a5a">T</text>'),
+  rocket:S('<path d="M32 4c9 8 11 20 9 34H23c-2-14 0-26 9-34z" fill="#eceff1" '+K+'/><circle cx="32" cy="22" r="5" fill="#4a7bff" '+K+'/><path d="M23 30l-9 12 9-2zM41 30l9 12-9-2z" fill="#ff6b4a" '+K+'/><path d="M27 42h10l-5 14z" fill="#ffd54a" '+K+'/>'),
+  treasure:S('<rect x="6" y="28" width="52" height="28" rx="5" fill="#a1672f" '+K+'/><path d="M6 32c0-14 52-14 52 0z" fill="#c98a4b" '+K+'/><rect x="27" y="34" width="10" height="12" rx="2" fill="#ffd54a" '+K+'/><circle cx="32" cy="18" r="5" fill="#ffd54a" '+K+'/>'),
+  dino:S('<path d="M8 44c0-16 10-26 24-26 6 0 8-6 14-6 7 0 10 6 10 12 0 8-6 10-12 10 0 10-4 16-10 16H18c-6 0-10-2-10-6z" fill="#43a047" '+K+'/><circle cx="48" cy="22" r="2.6" fill="#1f2a5a"/><path d="M14 26l4-8 4 8M24 22l4-8 4 8" fill="#2e7d32" '+K+'/><path d="M44 30q5 3 9 0" fill="none" '+K+'/>'),
+  farm:S('<rect x="8" y="22" width="26" height="18" rx="3" fill="#43a047" '+K+'/><rect x="30" y="14" width="14" height="26" rx="3" fill="#2e7d32" '+K+'/><circle cx="18" cy="46" r="11" fill="#37474f" '+K+'/><circle cx="48" cy="48" r="7" fill="#37474f" '+K+'/><circle cx="18" cy="46" r="4" fill="#ffd54a"/>'),
+  simon:I('hands',''),pack:I('bag',''),chef:I('mon1',''),robot:I('robot',''),farmR:I('cow',''),toys:I('teddybear',''),family:I('mum',''),shop:I('apple',''),kids:I('star',''),old2:I('pencil',''),test:I('book','')};
+ return m[k]||I('star','')};
 function games(){
  if(!DB.list.some(x=>x.id===DB.cur))return profs();
  GU=null;setVocab2('all');show('games');
@@ -929,17 +942,17 @@ function games(){
  G.innerHTML='<span class="kind" style="display:inline-block;margin-bottom:6px">BAW SIĘ I UCZ</span><div class="q">Wszystkie gry</div><p class="hint">Gry pogrupowane według sprawdzianów. Gwiazdki liczą się osobno w każdym Unicie.</p><div id="gg"></div>';
  const box=$('gg');
  ['1','2','3','4','5','6','rev'].forEach(u=>{const k=u==='rev'?'rev':+u,C=PLAN[k];
-  box.insertAdjacentHTML('beforeend','<div class="sub">'+(u==='rev'?'🔁 ':'📝 ')+C.t+' <small>• '+C.top+'</small></div><div class="gm two"></div>');
+  box.insertAdjacentHTML('beforeend','<div class="sub">'+(u==='rev'?'🔁 ':'📝 ')+C.t+' <small>• '+C.top+'</small></div><div class="gm"></div>');
   const g=box.lastChild;
   C.g.forEach(([gk,sk,desc])=>{const st=p['gu_'+gk+'_'+u]||0;
-   g.append(mkb('gc','<b>'+(GN[gk]||gk)+'</b><span>'+sk+' • '+(st?'\u2b50'.repeat(st)+'\u2606'.repeat(3-st):'jeszcze nie grane')+'</span>',()=>runG(gk,k)))});
-  g.append(mkb('gc','<b>📝 '+(u==='rev'?'Test powtórkowy':'Test Unit '+u)+'</b><span>45 zadań'+(p['t_'+u]?' • zaliczony ✓':'')+'</span>',()=>openTest(u)));
+   g.append(mkb('gc',gth(gk,'<b>'+(GN[gk]||gk)+'</b><span>'+sk+' • '+(st?'\u2b50'.repeat(st)+'\u2606'.repeat(3-st):'jeszcze nie grane')+'</span>'),()=>runG(gk,k)))});
+  g.append(mkb('gc',gth('test','<b>'+(u==='rev'?'Test powtórkowy':'Test Unit '+u)+'</b><span>45 zadań'+(p['t_'+u]?' • zaliczony ✓':'')+'</span>'),()=>openTest(u)));
  });
- box.insertAdjacentHTML('beforeend','<div class="sub">🚜 Maszyny i młodsze dzieci</div><div class="gm two"></div>');
+ box.insertAdjacentHTML('beforeend','<div class="sub">🚜 Maszyny i młodsze dzieci</div><div class="gm"></div>');
  const e=box.lastChild;
- e.append(mkb('gc','<b>🚜 Fabryka Maszyn</b><span>Składaj i myj maszyny</span>',()=>runG('farm')));
- e.append(mkb('gc','<b>🧸 Nauka i zabawa 4–6</b><span>Liczby, kolory, zwierzątka</span>',()=>runG('kids')));
- e.append(mkb('gc','<b>🎲 Gry Unit 1–2</b><span>Memory, Łowca słówek, Literki</span>',()=>runG('old2')));
+ e.append(mkb('gc',gth('farm','<b>Fabryka Maszyn</b><span>Składaj i myj maszyny</span>'),()=>runG('farm')));
+ e.append(mkb('gc',gth('kids','<b>Nauka i zabawa 4–6</b><span>Liczby, kolory, zwierzątka</span>'),()=>runG('kids')));
+ e.append(mkb('gc',gth('old2','<b>Gry Unit 1–2</b><span>Memory, Łowca słówek, Literki</span>'),()=>runG('old2')));
  G.insertAdjacentHTML('beforeend','<div class="acts"><button class="btn alt" id="gprom">🏆 Moje postępy</button><button class="btn alt" id="ghome">⌂ Menu główne</button></div>');
  $('gprom').onclick=()=>prog();$('ghome').onclick=()=>home();
 }
@@ -955,7 +968,7 @@ function gQuiz(c){
   cur.opts.forEach(x=>o.append(mkb('gc',x.h,()=>pick(x))));
   busy=0;narr(cur.pl,cur.line)};
  const pick=x=>{if(busy)return;
-  if(x.v===cur.ok){busy=1;boom(25);if(cur.w)learnW(cur.w);r++;al(()=>sp(cur.say||cur.line,'en-GB'),250);al(next,2200)}
+  if(x.v===cur.ok){busy=1;boom(25);if(cur.w)learnW(cur.w);r++;al(()=>repeatEN(cur.w),300);al(next,3600)}
   else{mis++;$('qh2').textContent='Pomyłki: '+mis;boopS();toast('Spróbuj jeszcze raz.');narr('Posłuchaj jeszcze raz.','Listen again.')}};
  $('qrep').onclick=()=>narr(cur.pl,cur.line);
  next();
@@ -1137,8 +1150,8 @@ function gFarm(){
    fld.append(d);setTimeout(()=>d.remove(),950);
   }
   resc++;sndS([660,880],90);learnW(tg[0]);
-  playSnd(tg[0]);const w0=tg[0];al(()=>repeatEN(w0),1100);
-  r++;al(next,1000);
+  playSnd(tg[0]);const w0=tg[0];al(()=>repeatEN(w0),900);
+  r++;al(next,3600);
  };
  const next=()=>{
   if(r>=TOT){
@@ -1314,11 +1327,11 @@ function gMem(){
    const p=a[0],pk=a[1],pw=a[2];a=null;
    if(pk===k&&pw!==isWord){
     p.classList.add('ok');b.classList.add('ok');ok++;
-    $('mok').textContent=ok;learnW(NM[k]);sndS([784,1047],90);
+    $('mok').textContent=ok;learnW(NM[k]);sndS([784,1047],90);if(ok<6)al(()=>repeatEN(k),350);
     if(ok===6){
      const s=mv<=9?3:mv<=14?2:1;
-     fan(1);boom(80);say('Well done!');
-     al(()=>gResult('memEng','Wszystkie pary odnalezione!',s,'Ruchy: '+mv),1100);
+     fan(1);boom(80);al(()=>repeatEN(k),350);
+     al(()=>gResult('memEng','Wszystkie pary odnalezione!',s,'Ruchy: '+mv),3200);
     }
    }else{
     lk=1;boopS();
@@ -1361,7 +1374,7 @@ function gRocket(){
    const fl=$('fl'),rk=$('rk');fl.style.display='inline';rumbleS(2.4);whooshS();
    const pf=setInterval(()=>{if(!$('sfx')){clearInterval(pf);return}puff(150+Math.random()*40-20,242,10+Math.random()*8)},140);al(()=>clearInterval(pf),1800);
    rk.style.transition='transform 2.8s cubic-bezier(.45,0,.9,.55)';rk.style.transform='translateY(-400px)';
-   boom(90);fan(1);learnW(color);say('Blast off! Hooray!');r++;al(next,3600);
+   boom(90);fan(1);learnW(color);say('Blast off! Hooray!');al(()=>repeatEN(color),1800);r++;al(next,4800);
   };
   const fail=()=>{
    mis++;const fl=$('fl'),rk=$('rk'),side=Math.random()<.5;fl.style.display='inline';rumbleS(1.6);
